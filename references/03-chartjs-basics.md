@@ -12,13 +12,22 @@ This requires an internet connection. The script tag goes before your chart code
 
 ## Canvas Element
 
-Chart.js renders into a `<canvas>` element:
+Chart.js renders into a `<canvas>` element. The canvas must be inside a wrapper div with a fixed height — without this, the chart will grow infinitely when `maintainAspectRatio` is `false`:
 
 ```html
-<canvas id="entryChart"></canvas>
+<div class="chart-wrapper">
+    <canvas id="entryChart"></canvas>
+</div>
 ```
 
-The `id` is used to get a reference in JavaScript.
+```css
+.chart-wrapper {
+    position: relative;
+    height: 300px;
+}
+```
+
+The `position: relative` on the wrapper is required — Chart.js uses it to calculate the canvas size. The `id` is used in JavaScript to get a reference to the canvas.
 
 ## Chart Constructor
 
