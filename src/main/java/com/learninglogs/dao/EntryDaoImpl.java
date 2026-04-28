@@ -297,35 +297,4 @@ public class EntryDaoImpl implements EntryDao {
     //       return weeklyData;
     //   }
     // ============================================================
-    @Override
-    public ArrayList<WeeklyData> fetchWeeklyEntryCountsByUserId(int userId) {
-        ArrayList<WeeklyData> weeklyData = new ArrayList<>();
-        Connection conn = null;
-        try {
-            conn = DatabaseConnection.getConnection();
-            String sql = "SELECT DATE(e.created_at) AS entry_date,"
-                       + " COUNT(*) AS entry_count"
-                       + " FROM entries e"
-                       + " JOIN topics t ON e.topic_id = t.id"
-                       + " WHERE t.user_id = ?"
-                       + " AND e.created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)"
-                       + " GROUP BY entry_date"
-                       + " ORDER BY entry_date";
-            PreparedStatement statement = conn.prepareStatement(sql);
-            statement.setInt(1, userId);
-            ResultSet rs = statement.executeQuery();
-            while (rs.next()) {
-                WeeklyData data = new WeeklyData(
-                    rs.getString("entry_date"),
-                    rs.getInt("entry_count")
-                );
-                weeklyData.add(data);
-            }
-        } catch (SQLException e) {
-            System.out.println("Error fetching weekly entry counts: " + e.getMessage());
-        } finally {
-            DatabaseConnection.closeConnection(conn);
-        }
-        return weeklyData;
-    }
 }

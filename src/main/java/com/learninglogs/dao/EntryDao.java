@@ -37,5 +37,4 @@ public interface EntryDao {
     //
     //   ArrayList<WeeklyData> fetchWeeklyEntryCountsByUserId(int userId);
     // ============================================================
-    ArrayList<WeeklyData> fetchWeeklyEntryCountsByUserId(int userId);
 }

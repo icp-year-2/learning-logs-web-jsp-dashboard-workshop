@@ -56,41 +56,46 @@
         </div>
 
         <%-- ============================================================
-             TODO 4: Add Chart.js Canvas Element
+             TODO 4: Add Chart.js CDN and Canvas Element
              ============================================================
-             Add a container div for the bar chart, with a heading and
-             a canvas element that Chart.js will render into.
+             Add the Chart.js library via CDN and create a container
+             div with a canvas element for the bar chart.
 
              Steps:
-               1. Create a div with class "chart-container"
-                  (CSS is already provided in dashboard.css)
-               2. Add an h3 with text "Entries This Week"
-               3. Add a canvas element with id "entryChart"
+               1. After the closing </div> of the page div (after
+                  footer), add the Chart.js CDN script tag:
+                  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+               2. Here (inside <main>), create a div with class
+                  "chart-container" (CSS already in dashboard.css)
+
+               3. Inside it, add an h3 with text "Entries This Week"
+
+               4. Add a canvas element with id "entryChart"
 
              WHY canvas: Chart.js draws charts onto HTML5 canvas
              elements. The id is used in JavaScript to get a
              reference to the canvas.
+             WHY CDN before chart code: The Chart.js library must
+             load before your chart script runs.
 
              The complete code:
 
+               (in <main>, after recent-topics div)
                <div class="chart-container">
                  <h3>Entries This Week</h3>
                  <canvas id="entryChart"></canvas>
                </div>
-             ============================================================ --%>
 
-        <div class="chart-container">
-          <h3>Entries This Week</h3>
-          <canvas id="entryChart"></canvas>
-        </div>
+               (after closing </div> of page div, before </body>)
+               <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+             ============================================================ --%>
 
       </main>
 
       <%@ include file="/WEB-INF/templates/footer.html" %>
 
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <%-- ============================================================
          TODO 5: Add Chart.js Bar Chart JavaScript
@@ -169,46 +174,5 @@
            </script>
          ============================================================ --%>
 
-    <script>
-        const ctx = document.getElementById("entryChart");
-
-        const dates = [
-            <c:forEach var="d" items="${dates}" varStatus="status">
-                "${d}"${!status.last ? ',' : ''}
-            </c:forEach>
-        ];
-
-        const counts = [
-            <c:forEach var="c" items="${counts}" varStatus="status">
-                ${c}${!status.last ? ',' : ''}
-            </c:forEach>
-        ];
-
-        new Chart(ctx, {
-            type: "bar",
-            data: {
-                labels: dates,
-                datasets: [{
-                    label: "Entries Created",
-                    data: counts,
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: "top"
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true
-                    }
-                }
-            }
-        });
-    </script>
   </body>
 </html>

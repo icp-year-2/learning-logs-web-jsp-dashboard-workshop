@@ -83,17 +83,6 @@ public class DashboardServlet extends HttpServlet {
         //   request.setAttribute("dates", dates);
         //   request.setAttribute("counts", counts);
         // ============================================================
-        ArrayList<WeeklyData> weeklyData = entryDao.fetchWeeklyEntryCountsByUserId(user.getId());
-
-        ArrayList<String> dates = new ArrayList<>();
-        ArrayList<Integer> counts = new ArrayList<>();
-        for (WeeklyData wd : weeklyData) {
-            dates.add(wd.getDate());
-            counts.add(wd.getCount());
-        }
-
-        request.setAttribute("dates", dates);
-        request.setAttribute("counts", counts);
 
         request.getRequestDispatcher("/WEB-INF/views/dashboard.jsp")
                .forward(request, response);
