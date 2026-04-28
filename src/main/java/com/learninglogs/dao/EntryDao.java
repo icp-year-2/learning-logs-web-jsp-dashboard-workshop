@@ -1,7 +1,6 @@
 package com.learninglogs.dao;
 
 import com.learninglogs.entity.Entry;
-import com.learninglogs.entity.WeeklyData;
 import java.util.ArrayList;
 
 public interface EntryDao {

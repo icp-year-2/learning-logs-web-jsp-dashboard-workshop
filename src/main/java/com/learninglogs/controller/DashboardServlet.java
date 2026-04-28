@@ -6,7 +6,6 @@ import com.learninglogs.dao.TopicDao;
 import com.learninglogs.dao.TopicDaoImpl;
 import com.learninglogs.entity.Topic;
 import com.learninglogs.entity.User;
-import com.learninglogs.entity.WeeklyData;
 import com.learninglogs.utils.SessionUtil;
 
 import jakarta.servlet.ServletException;
