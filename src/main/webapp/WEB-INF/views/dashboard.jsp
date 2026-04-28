@@ -71,7 +71,10 @@
 
                3. Inside it, add an h3 with text "Entries This Week"
 
-               4. Add a canvas element with id "entryChart"
+               4. Add a div with class "chart-wrapper" (this constrains
+                  the chart height — CSS sets it to 300px)
+
+               5. Inside the wrapper, add a canvas with id "entryChart"
 
              WHY canvas: Chart.js draws charts onto HTML5 canvas
              elements. The id is used in JavaScript to get a
@@ -84,7 +87,9 @@
                (in <main>, after recent-topics div)
                <div class="chart-container">
                  <h3>Entries This Week</h3>
-                 <canvas id="entryChart"></canvas>
+                 <div class="chart-wrapper">
+                   <canvas id="entryChart"></canvas>
+                 </div>
                </div>
 
                (after closing </div> of page div, before </body>)
